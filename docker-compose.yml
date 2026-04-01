@@ -1,0 +1,12 @@
+services:
+  stream-reduce:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: stream-reduce:latest
+    container_name: stream-reduce
+    stdin_open: true
+    tty: true
+    environment:
+      - TZ=Asia/Shanghai
+    command: ["--pattern", "time=(?P<val>\\d+)", "--window", "10", "--stats", "count,avg,p50,p90,p99"]
